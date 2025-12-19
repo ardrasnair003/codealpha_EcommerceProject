@@ -1,0 +1,1 @@
+E-commerce Web App built with Django, PostgreSQL, HTML, CSS & JS. Features include user registration/login, product listing & details, shopping cart, order processing, and database storage for users, products, and orders. Full-stack online shopping solution.
