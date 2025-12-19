@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Details</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f8fafc;
+            font-family: 'Poppins', sans-serif;
+        }
+        .order-container {
+            max-width: 750px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+        }
+        .form-label {
+            font-weight: 600;
+            color: #1e3a8a;
+        }
+        .btn-order {
+            background: #16a34a;
+            color: #fff;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            transition: 0.3s;
+        }
+        .btn-order:hover {
+            background: #15803d;
+        }
+    </style>
+</head>
+<body>
+
+<div class="order-container">
+    <h3 class="text-center text-primary mb-4">🧾 Confirm Your Order</h3>
+
+<form method="POST" action="{% url 'confirm_order' %}">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input type="text" class="form-control" value="{{ user.username }}" disabled>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Phone</label>
+            <input type="text" class="form-control" value="{{ user.mobile }}" disabled>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Pin Code</label>
+                <input type="text" name="pincode" class="form-control" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">District</label>
+                <input type="text" name="district" class="form-control" required>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Address</label>
+            <textarea name="address" class="form-control" rows="3" required></textarea>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Location</label>
+                <input type="text" name="location" class="form-control" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">State</label>
+                <input type="text" name="state" class="form-control" required>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Payment Method</label><br>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="payment_method" value="Cash on Delivery" checked>
+                <label class="form-check-label">Cash on Delivery</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="payment_method" value="Google Pay">
+                <label class="form-check-label">Google Pay</label>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <button type="submit" class="btn-order">Confirm Order</button>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>  

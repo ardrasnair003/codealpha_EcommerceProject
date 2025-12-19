@@ -1,0 +1,90 @@
+<h2 style="text-align:center;">Your Cart</h2>
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-warning" style="text-align:center; margin-bottom:15px;">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+{% if cart_items %}
+<table align="center" cellpadding="10" style="border-collapse:collapse; border:1px solid #ccc; width:80%;">
+    <tr style="background:#f8f8f8;">
+        <th>Image</th>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Subtotal</th>
+        <th>Action</th>
+    </tr>
+
+    {% for item in cart_items %}
+    <tr align="center" data-cart-id="{{ item.id }}">
+        <td><img src="{{ item.product.image.url }}" width="70" height="70" style="object-fit:cover;"></td>
+        <td>{{ item.product.name }}</td>
+        <td>₹{{ item.product.price }}</td>
+        <td>
+            <input type="number" name="quantity" value="{{ item.quantity }}" 
+       min="1" max="{{ item.product.stock }}"
+       class="qty-input" data-url="{% url 'update_cart' item.id %}" 
+       style="width:60px; text-align:center;">
+
+        </td>
+        <td class="subtotal">₹{{ item.subtotal }}</td>
+        <td><a href="{% url 'remove_from_cart' item.id %}" style="color:red;">Remove</a></td>
+    </tr>
+    {% endfor %}
+</table>
+
+<p style="text-align:center; margin-top:20px; font-size:18px;">
+    <b>Total: ₹<span id="total">{{ total }}</span></b>
+</p>
+
+<!-- Place Order Button -->
+<div style="text-align:center; margin-top:20px;">
+    <form action="{% url 'user_details_cart' %}" method="get">
+        <button type="submit" 
+                style="padding:10px 20px; background-color:green; color:white; border:none; border-radius:5px;">
+            Place Order
+        </button>
+    </form>
+</div>
+
+{% else %}
+<p style="text-align:center;">Your cart is empty.</p>
+{% endif %}
+<script>
+document.querySelectorAll('.qty-input').forEach(input => {
+    input.addEventListener('change', () => {
+        let newQty = parseInt(input.value);
+        const maxQty = parseInt(input.getAttribute('max'));
+
+        if (newQty > maxQty) {
+            alert(`Only ${maxQty} items available!`);
+            input.value = maxQty;
+            newQty = maxQty;
+        }
+
+        const url = input.dataset.url;
+        const row = input.closest('tr');
+        const subtotalEl = row.querySelector('.subtotal');
+        const totalEl = document.getElementById('total');
+
+        fetch(url, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': '{{ csrf_token }}',
+                'Content-Type': 'application/x-www-form-urlencoded'
+            },
+            body: `quantity=${newQty}`
+        })
+        .then(response => response.json())
+        .then(data => {
+            subtotalEl.textContent = `₹${parseFloat(data.subtotal).toFixed(2)}`;
+            totalEl.textContent = parseFloat(data.total).toFixed(2);
+        })
+        .catch(error => console.error('Error:', error));
+    });
+});
+</script>

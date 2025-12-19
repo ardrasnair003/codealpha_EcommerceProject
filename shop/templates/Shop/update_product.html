@@ -1,0 +1,87 @@
+{% extends 'Shop/base.html' %}
+{% load static %}
+
+{% block title %}Update Product{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        background-color: #f7f9fc;
+    }
+    .update-container {
+        max-width: 600px;
+        margin: 60px auto;
+        background: #fff;
+        padding: 35px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    h2 {
+        text-align: center;
+        color: #2d3748;
+        margin-bottom: 25px;
+    }
+    label {
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 6px;
+        display: block;
+    }
+    input[type="text"], input[type="number"] {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 18px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+    }
+    input[disabled] {
+        background-color: #f1f1f1;
+    }
+    .btn {
+        background-color: #007bff;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        width: 100%;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+    .btn:hover {
+        background-color: #0056b3;
+    }
+    .alert {
+        text-align: center;
+        margin-bottom: 15px;
+        font-weight: 500;
+        border-radius: 8px;
+    }
+</style>
+
+<div class="update-container">
+    <h2>Update Product Stock</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        <label>Product ID</label>
+        <input type="text" value="{{ product.id }}" disabled>
+
+        <label>Product Name</label>
+        <input type="text" value="{{ product.name }}" disabled>
+
+        <label>Current Stock</label>
+        <input type="number" value="{{ product.stock }}" disabled>
+
+        <label>Add Quantity</label>
+        <input type="number" name="add_quantity" min="1" required placeholder="Enter quantity to add">
+
+        <button type="submit" class="btn">Update Stock</button>
+    </form>
+</div>
+{% endblock %}

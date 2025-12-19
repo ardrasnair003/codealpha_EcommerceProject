@@ -1,0 +1,150 @@
+{% extends 'Shop/base.html' %}
+{% load static %}
+
+{% block title %}Add Product{% endblock %}
+
+{% block content %}
+
+<style>
+    body {
+        background-color: #f4f6f9;
+    }
+
+    .add-product-section {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 40px 15px;
+    }
+
+    .add-product-box {
+        background: #fff;
+        border-radius: 14px;
+        box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+        max-width: 550px;
+        width: 100%;
+        padding: 35px 45px;
+        animation: fadeIn 0.6s ease;
+    }
+
+    .add-product-box h2 {
+        text-align: center;
+        color: #2d3748;
+        font-weight: 700;
+        margin-bottom: 25px;
+        border-bottom: 2px solid #007bff;
+        display: inline-block;
+        width: 100%;
+        padding-bottom: 8px;
+    }
+
+    label.form-label {
+        font-weight: 600;
+        color: #4a5568;
+        margin-bottom: 6px;
+        display: block;
+    }
+
+    .form-control {
+        border-radius: 8px;
+        border: 1.4px solid #cbd5e0;
+        padding: 10px 12px;
+        font-size: 15px;
+        width: 100%;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .form-control:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 6px rgba(0, 123, 255, 0.25);
+    }
+
+    textarea.form-control {
+        resize: none;
+    }
+
+    .btn-primary {
+        background: linear-gradient(90deg, #007bff, #00b4ff);
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        padding: 12px;
+        width: 100%;
+        margin-top: 10px;
+        transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        background: linear-gradient(90deg, #006ae0, #00a3eb);
+    }
+
+    .alert {
+        border-radius: 10px;
+        margin-bottom: 15px;
+        font-weight: 500;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<div class="add-product-section">
+    <div class="add-product-box">
+        <h2>Add New Product</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} text-center">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label class="form-label">Product Name</label>
+            <input type="text" name="name" class="form-control" placeholder="Enter product name" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Category</label>
+            <input type="text" name="category" class="form-control" placeholder="e.g. Electronics, Fashion" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea name="description" class="form-control" rows="3" placeholder="Write short product details"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Price (₹)</label>
+            <input type="number" name="price" class="form-control" step="0.01" min="0" placeholder="0.00" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Stock Quantity</label>
+            <input type="number" name="stock" class="form-control" min="0" placeholder="Enter stock quantity" required>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label">Product Image</label>
+            <input type="file" name="image" class="form-control" accept="image/*" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Add Product</button>
+    </form>
+</div>
+```
+
+</div>
+{% endblock %}

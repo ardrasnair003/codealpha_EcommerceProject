@@ -1,0 +1,48 @@
+{% extends 'Shop/base.html' %}
+{% block title %}Orders{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h3 class="mb-4 text-primary text-center">Order History</h3>
+    <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                {% if request.user.is_superuser %}
+                    <th>User</th>
+                {% endif %}
+                <th>Order ID</th>
+                <th>Product</th>
+                <th>Image</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Total Price</th>
+                <th>Status</th>
+                <th>Payment Method</th>
+                <th>Address</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in orders %}
+            <tr>
+                {% if request.user.is_superuser %}
+                    <td style="color: #e52e71; font-weight: bold;">{{ item.order.user.username }}</td>
+                {% endif %}
+                <td>{{ item.order.id }}</td>
+                <td>{{ item.product.name }}</td>
+                <td><img src="{{ item.product.image.url }}" width="50" height="50"></td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ item.product.price }}</td>
+                <td>{{ item.total_price }}</td>
+                <td>{{ item.order.status }}</td>
+                <td>{{ item.order.payment_method }}</td>
+                <td>{{ item.order.address }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="10" class="text-center">No orders found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

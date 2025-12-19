@@ -1,0 +1,164 @@
+{% extends 'Shop/base.html' %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        background: linear-gradient(135deg, #e3f2fd, #f5f7fa);
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .login-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 85vh;
+        padding: 20px;
+    }
+
+    .login-box {
+        background: #ffffff;
+        border-radius: 18px;
+        padding: 2.8rem 2.5rem;
+        width: 400px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        animation: slideIn 0.6s ease;
+    }
+
+    .login-box h3 {
+        text-align: center;
+        font-weight: 700;
+        color: #222;
+        margin-bottom: 0.4rem;
+        letter-spacing: 0.5px;
+    }
+
+    .login-box p {
+        text-align: center;
+        color: #6c757d;
+        font-size: 15px;
+        margin-bottom: 30px;
+    }
+
+    .form-group {
+        margin-bottom: 22px;
+    }
+
+    .form-group label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #333;
+        font-size: 14px;
+    }
+
+    .form-group input {
+        width: 100%;
+        border: 1.5px solid #ced4da;
+        border-radius: 10px;
+        padding: 12px 14px;
+        font-size: 15px;
+        transition: 0.3s;
+        background: #fafbfc;
+        box-sizing: border-box;
+    }
+
+    .form-group input:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 6px rgba(0, 123, 255, 0.2);
+        background: #fff;
+        outline: none;
+    }
+
+    .btn-login {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 10px;
+        font-weight: 600;
+        color: #fff;
+        font-size: 16px;
+        cursor: pointer;
+        background: linear-gradient(135deg, #007bff, #0056b3);
+        transition: 0.3s ease;
+        margin-top: 8px;
+    }
+
+    .btn-login:hover {
+        background: linear-gradient(135deg, #0056b3, #004092);
+        transform: translateY(-2px);
+    }
+
+    .alert {
+        border-radius: 10px;
+        font-size: 14px;
+        margin-bottom: 15px;
+        padding: 10px;
+        text-align: center;
+        background: #f8d7da;
+        color: #721c24;
+    }
+
+    .register-text {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 14px;
+    }
+
+    .register-text a {
+        color: #007bff;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .register-text a:hover {
+        text-decoration: underline;
+    }
+
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<div class="login-wrapper">
+    <div class="login-box">
+        <h3>Welcome Back 👋</h3>
+        <p>Login to access your account</p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" action="">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="email">Email / Username</label>
+<input type="text" id="email" name="email" placeholder="Enter email or username" required>
+
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            </div>
+            
+            <button type="submit" class="btn-login">Login</button>
+        </form>
+
+        <div class="register-text">
+            <p>Don’t have an account? <a href="{% url 'register' %}">Register here</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}
